@@ -1,0 +1,207 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter College Reviews</title>
+    <style>
+
+        header {
+            position: fixed; /* Fixing the header */
+            top: 0; /* Aligning it to the top */
+            right: 0; /* Aligning it to the right */
+            padding: 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 10px;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 50px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #FFF; /* Link color */
+            font-weight: bold;
+            font-size: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Adding text shadow */
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+            padding: 30px;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            background-color: #f9f9f9; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            font-weight: bold;
+        }
+        .active {
+  background-color: red;
+  color: #fff;
+  width: 100px;
+  padding:15px;
+  border-radius: 20px 50px;s
+}
+h1 span {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/abstract" class="active">Abstract</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+        </nav>
+    </header> 
+    <div class="container">
+      <h1><span>Abstract</span></h1> 
+        <div class="abstract">
+                <p style="color:black; text-align:justify;">Sleep disorders, such as Insomnia, Sleep Apnea, 
+                  and other conditions, significantly impact individuals' health and well-being.
+                   Accurate and efficient classification of these disorders can aid in early 
+                   diagnosis and effective treatment, enhancing the quality of life for affected individuals.
+                    The existing systems predominantly rely on Artificial Neural Networks (ANN) for classification,
+                     which, while effective, can be computationally intensive and less interpretable.
+                      This study proposes a Random Forest-based approach for classifying sleep disorders, 
+                      utilizing a dataset consisting of 400 samples with 13 relevant features. 
+                      Random Forest model was selected for its robustness, interpretability,
+                       and superior ability to handle complex, non-linear relationships within the data.
+                        By employing this algorithm, the study aims to classify sleep disorders into three classes:
+                         Insomnia, None, and Sleep Apnea, demonstrating improved performance compared to traditional
+                          ANN-based systems. The evaluation of the Random Forest model is conducted using standard 
+                          performance metrics, including accuracy, precision, recall, and F1-score, which show
+                           that the proposed approach outperforms existing models,
+                   offering enhanced accuracy and reliability in the classification of sleep disorders. </p>
+        </div>
+    </div>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title></title>
+    {%load static%}
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--cdn linka-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="{% static 'app.css'%}" />
+  </head>
+
+  <!--Nav Bar-->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"></a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarScroll"
+        aria-controls="navbarScroll"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul
+          class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll"
+          style="--bs-scroll-height: 100px"
+        >
+          <li class="nav-item" style = "font-size: 20px; margin-left:15px;">
+            <a class="nav-link active" aria-current="page" href="{%url 'home'%}">Home</a>
+          </li>
+          <li class="nav-item" style = "font-size: 20px; margin-left:15px;">
+            <a class="nav-link" href="{%url 'register'%}">Signup</a>
+          </li>
+          <li class="nav-item" style = "font-size: 20px; margin-left:15px;">
+            <a class="nav-link" href="{%url 'login'%}">Signin</a>
+          </li>
+          <li class="nav-item" style = "font-size: 20px; margin-left:15px;">
+            <a class="nav-link" href="#">Abstract</a>
+          </li>
+        </ul>
+
+        <form class="d-flex" >
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-success" type="submit" style="margin-right: 20px;">Search</button>
+          </form>
+      </div>
+    </div>
+  </nav>
+  <!--Nav Bar End-->
+
+  <body style = "background-color:rgb(224, 253, 243);">
+    <center>
+    <img
+      src="{% static 'restoration.gif'%}"
+      alt="Computer man"
+      style="width: 350px; height: 200px; margin:40px; "/>
+      <form action="{% url 'abstract' %}">  
+      <div class="container">
+        <h1><span>Abstract</span></h1> 
+          <div class="abstract">
+                  <p style="color:black; text-align:justify;">Sleep disorders, such as Insomnia, Sleep Apnea, and other conditions, significantly impact individuals' health and well-being. Accurate and efficient classification of these disorders can aid in early diagnosis and effective treatment, enhancing the quality of life for affected individuals. The existing systems predominantly rely on Artificial Neural Networks (ANN) for classification, which, while effective, can be computationally intensive and less interpretable. This study proposes a Random Forest-based approach for classifying sleep disorders, utilizing a dataset consisting of 400 samples with 13 relevant features. Random Forest model was selected for its robustness, interpretability, and superior ability to handle complex, non-linear relationships within the data. By employing this algorithm, the study aims to classify sleep disorders into three classes: Insomnia, None, and Sleep Apnea, demonstrating improved performance compared to traditional ANN-based systems. The evaluation of the Random Forest model is conducted using standard performance metrics, including accuracy, precision, recall, and F1-score, which show that the proposed approach outperforms existing models, offering enhanced accuracy and reliability in the classification of sleep disorders. </p>
+</form>
+          </div>
+      </div>
+    <center>
+   
+  </body>
+</html>
+
+<style>
+  .card {
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    background-color: transparent;
+}
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 30px;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: transparent; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    font-weight: bold;
+}
+</style>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Enter User Health Condition Details</title>
+    {% load static %}
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'app.css' %}" />
+    
+    <style>
+        /* Additional CSS styles */
+        body {
+            background-color: rgb(224, 253, 243);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+           
+        }
+        
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .form-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .form-table td:first-child {
+            text-align: right;
+            width: 30%;
+            font-weight: bold;
+        }
+        
+        .form-table input[type="text"],
+        .form-table select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .form-button {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .form-button button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .form-button button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+  
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarScroll">
+                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'upload' %}">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'graph' %}">Graphs</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!-- End Navigation Bar -->
+    <center>
+      <img src="{% static 'restoration.gif' %}" alt="Computer man" style="width: 350px; height: 200px; margin: 40px;">
+      <h1>Enter User Health Condition Details..!</h1>
+  </center>
+
+        <div class="form-container">
+            <form action="{% url 'upload' %}" method="post" class="form-container">
+                {% csrf_token %}
+                <table class="form-table">
+                    <!-- <tr>
+                        <td><label for="id_Person_id">Enter Person ID:</label></td>
+                        <td><input type="text" id="id_Person_id" name="Person_id" placeholder="Enter Person ID" required></td>
+                    </tr> -->
+                    <tr>
+                        <td><label for="id_Gender">Enter Gender:</label></td>
+                        <td>
+                            <input type="radio" id="male" name="Gender" value="1" required>
+                            <label for="male">Male</label>
+                            <input type="radio" id="female" name="Gender" value="0" required>
+                            <label for="female">Female</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_Age">Enter Age:</label></td>
+                        <td><input type="text" id="id_Age" name="Age" placeholder="Enter Age" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_Occupation">Enter Occupation:</label></td>
+                        <td>
+                            <select id="id_Occupation" name="Occupation" required>
+                                <option value="">Select Occupation</option>
+                                <option value="0">Software Engineer</option>
+                                <option value="1">Doctor</option>
+                                <option value="2">Sales Representative</option>
+                                <option value="3">Teacher</option>
+                                <option value="4">Nurse</option>
+                                <option value="5">Engineer</option>
+                                <option value="6">Accountant</option>
+                                <option value="7">Scientist</option>
+                                <option value="8">Lawyer</option>
+                                <option value="9">Salesperson</option>
+                                <option value="10">Manager</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_sleep_duration">Enter Sleep Duration:</label></td>
+                        <td><input type="text" id="id_sleep_duration" name="sleep_duration" placeholder="Enter Sleep Duration" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_quality_of_sleep">Enter Quality of Sleep:</label></td>
+                        <td><input type="text" id="id_quality_of_sleep" name="quality_of_sleep" placeholder="Enter Quality of Sleep" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_physical_activity_level">Enter Physical Activity Level:</label></td>
+                        <td><input type="text" id="id_physical_activity_level" name="physical_activity_level" placeholder="Enter Physical Activity Level" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_stress_Level">Enter Stress Level:</label></td>
+                        <td><input type="text" id="id_stress_Level" name="stress_Level" placeholder="Enter Stress Level" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_BMI_category">Enter BMI Category:</label></td>
+                        <td>
+                            <select id="id_BMI_category" name="BMI_category" required>
+                                <option value="">Select BMI Category</option>
+                                <option value="0">Normal</option>
+                                <option value="1">Overweight</option>
+                                <option value="2">Obese</option>
+                                <option value="3">Normal Weight</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_heart_rate">Enter Heart Rate:</label></td>
+                        <td><input type="text" id="id_heart_rate" name="heart_rate" placeholder="Enter Heart Rate" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_Daily_steps">Enter Daily Steps:</label></td>
+                        <td><input type="text" id="id_Daily_steps" name="Daily_steps" placeholder="Enter Daily Steps" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_Daily_steps">Enter BloodPressure_Upper:</label></td>
+                        <td><input type="text" id="id_BloodPressure_Upper" name="BloodPressure_Upper" placeholder="Enter BloodPressure_Upper" required></td>
+                    </tr>
+                    <tr>
+                        <td><label for="id_Daily_steps">Enter BloodPressure_Lower:</label></td>
+                        <td><input type="text" id="id_BloodPressure_Lower" name="BloodPressure_Lower" placeholder="Enter BloodPressure_Lower" required></td>
+                    </tr>
+                </table>
+                <div class="form-button">
+                    <button type="submit">Predict</button>
+                </div>
+            </form>
+        </div>
+
+</body>
+</html>

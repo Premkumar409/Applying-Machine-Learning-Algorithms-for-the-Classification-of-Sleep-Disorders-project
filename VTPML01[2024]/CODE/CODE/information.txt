@@ -1,0 +1,52 @@
+
+# 1. Data Understanding
+
+Dataset Link: [Kaggle](https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/)
+
+
+**The data contains the following columns:**
+
+- `Person ID`
+- `Gender`
+- `Age`
+- `Occupation`
+- `Sleep Duration`: Average number of hours of sleep per day
+- `Quality of Sleep`: A subjective rating on a 1-10 scale
+- `Physical Activity Level`: Average number of minutes the person engages in physical activity daily
+- `Stress Level`: A subjective rating on a 1-10 scale
+- `BMI Category`
+- `Blood Pressure`: Indicated as systolic pressure over diastolic pressure
+- `Heart Rate`: In beats per minute
+- `Daily Steps`
+- `Sleep Disorder`: One of `None`, `Insomnia` or `Sleep Apnea`
+
+
+# 2. Algorithm Information
+	
+	PROPOSED: Random Forest Classifier
+	Accuracy score:- 95%
+
+	EXISTING: Xgboost with ANN
+	Accuracy score:- 88%
+
+# 3. Running Process:-
+
+step1 :- open the spyder or vscode
+step2 :- Show Code
+step3 :- Open Jupyter Notebook
+step4 :- open the project folder(Code Folder)
+step5 :- next open ML folder
+step6 :- Next Copy the Path of that Folder
+step7 :- Next open the anaconda prompt
+step8 :- Next Activate the environmental [command:- activate env6]
+step9 :- past the copied ML folder Path 
+step10 :- Next run Command [python manage.py runserver]
+step11 :- You get sum hosting Adress [ ]
+step12 :- copy the link and past Google it can open the website
+
+
+
+
+
+
+
